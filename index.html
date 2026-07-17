@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Registro de pacientes de Clínica San José" />
+    <title>Admisiones | Clínica San José</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#inicio"><span>✚</span><b>CLÍNICA<br />SAN JOSÉ</b></a>
+        <div class="sidebar-copy"><span class="overline">ADMISIONES</span><h1>Un ingreso<br />sin fricción.</h1><p>Registro claro, protegido y pensado para cuidar el tiempo de cada persona.</p></div>
+        <div class="help-card"><span class="help-icon">?</span><div><strong>¿Necesitas ayuda?</strong><small>Recepción · interno 104</small></div></div>
+        <small class="privacy">🔒 Datos protegidos · Uso académico</small>
+      </aside>
+
+      <section class="workspace" id="inicio">
+        <header class="workspace-head"><div><span class="overline">NUEVO EXPEDIENTE</span><h2>Registro de paciente</h2></div><div class="session"><span class="saved-dot"></span><span id="saveText">Borrador guardado</span><button id="resetBtn" type="button">Reiniciar</button></div></header>
+        <nav class="steps" aria-label="Progreso del registro">
+          <button class="step active" data-step="1" type="button"><i>1</i><span>Identidad</span></button><span></span>
+          <button class="step" data-step="2" type="button"><i>2</i><span>Contacto</span></button><span></span>
+          <button class="step" data-step="3" type="button"><i>3</i><span>Cobertura</span></button><span></span>
+          <button class="step" data-step="4" type="button"><i>4</i><span>Consulta</span></button>
+        </nav>
+
+        <form id="registrationForm" novalidate>
+          <section class="form-step active" data-panel="1">
+            <div class="section-title"><span class="section-number">01</span><div><h3>¿A quién registramos?</h3><p>Los datos de identificación permiten crear su expediente.</p></div></div>
+            <div class="field-grid two"><label>Nombre completo <input name="fullName" autocomplete="name" required placeholder="Ej. Valentina Morales" /><span class="error"></span></label><label>Fecha de nacimiento <input id="birthDate" name="birthDate" type="date" required /><span class="error"></span></label></div>
+            <div class="field-grid two"><label>Género <select name="gender" required><option value="">Seleccionar</option><option>Mujer</option><option>Hombre</option><option>No binario</option><option>Prefiero no indicarlo</option></select><span class="error"></span></label><label>Tipo de sangre <select name="bloodType"><option value="">No conoce / seleccionar</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select><small>Opcional si no se conoce.</small></label></div>
+            <div id="minorNotice" class="conditional-note hidden"><span>i</span><div><strong>Se requieren datos del representante legal</strong><p>Por tratarse de un paciente menor de 18 años, los solicitaremos en el siguiente paso.</p></div></div>
+          </section>
+
+          <section class="form-step" data-panel="2">
+            <div class="section-title"><span class="section-number">02</span><div><h3>¿Cómo podemos contactar?</h3><p>Usaremos estos datos únicamente para la atención y seguimiento.</p></div></div>
+            <div class="field-grid two"><label>Correo electrónico <input name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com" /><span class="error"></span></label><label>Teléfono <input name="phone" type="tel" autocomplete="tel" inputmode="numeric" required placeholder="099 123 4567" /><span class="error"></span></label></div>
+            <label>Dirección domiciliaria <input name="address" autocomplete="street-address" required placeholder="Calle, número y sector" /><span class="error"></span></label>
+            <section id="guardianFields" class="conditional-section hidden"><div class="conditional-head"><span class="overline">REPRESENTANTE LEGAL</span><p>Completa estos datos para continuar con el registro del menor.</p></div><div class="field-grid two"><label>Nombre completo <input name="guardianName" autocomplete="name" placeholder="Nombre del representante" /><span class="error"></span></label><label>Teléfono <input name="guardianPhone" type="tel" inputmode="numeric" placeholder="099 123 4567" /><span class="error"></span></label></div></section>
+          </section>
+
+          <section class="form-step" data-panel="3">
+            <div class="section-title"><span class="section-number">03</span><div><h3>Cobertura de salud</h3><p>Esta información agiliza la verificación administrativa.</p></div></div>
+            <fieldset><legend>¿Tiene seguro médico?</legend><div class="choice-row"><label class="choice"><input name="insurance" type="radio" value="yes" required /><span>Sí, tiene cobertura</span></label><label class="choice"><input name="insurance" type="radio" value="no" required /><span>No tiene seguro</span></label></div><span class="error group-error"></span></fieldset>
+            <section id="insuranceFields" class="conditional-section hidden"><div class="field-grid two"><label>Aseguradora <input name="insurer" placeholder="Ej. Seguros Salud" /><span class="error"></span></label><label>Número de póliza <input name="policy" placeholder="Número de póliza" /><span class="error"></span></label></div></section>
+            <div id="noInsurance" class="confirmation hidden"><span>✓</span><p>Registraremos el ingreso como <strong>particular</strong>. No necesitas ingresar una póliza.</p></div>
+          </section>
+
+          <section class="form-step" data-panel="4">
+            <div class="section-title"><span class="section-number">04</span><div><h3>Motivo de consulta</h3><p>Describe brevemente la razón del ingreso para orientar la atención.</p></div></div>
+            <label>Motivo principal <textarea name="reason" required maxlength="300" placeholder="Ej. Dolor abdominal desde hace dos días"></textarea><span class="field-footer"><span class="error"></span><span id="counter">0 / 300</span></span></label>
+            <div class="arrival"><div><span class="overline">INGRESO</span><strong id="arrivalDate"></strong><small>Fecha y hora asignadas automáticamente.</small></div><span class="arrival-icon">↗</span></div>
+            <div class="review"><span>✓</span><p>Revisa los datos antes de crear el expediente. Podrás corregirlos con el botón anterior.</p></div>
+          </section>
+
+          <div class="actions"><button class="secondary" id="backBtn" type="button" disabled>← Anterior</button><div><span id="requiredHint">Campos obligatorios *</span><button class="primary" id="nextBtn" type="button">Continuar <span>→</span></button><button class="primary hidden" id="submitBtn" type="submit">Crear expediente <span>✓</span></button></div></div>
+        </form>
+      </section>
+    </main>
+    <dialog id="successDialog"><div class="success-symbol">✓</div><span class="overline">REGISTRO COMPLETADO</span><h2>Expediente creado</h2><p>La información fue validada y guardada correctamente. El equipo de admisiones puede continuar con la atención.</p><button class="primary" id="closeDialog" type="button">Registrar otro paciente</button></dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
